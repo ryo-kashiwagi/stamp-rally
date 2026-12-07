@@ -16,7 +16,27 @@
         <img src="{{ url_for('static', filename='testimg/stamp1.png') }}" alt="" />
     </main>
     <script>
-        
+        //スタンプの総数(九州のみ)
+        const totalstamps = 7;
+        const status = [
+            0, 1, 1, 0, 1, 1, 0
+        ]
+
+        //スタンプの取得情報をlocalstorageから取得
+        let stamps = JSON.parse(
+            localStorage.getItem('stamps')
+        ) || Array(totalstamps).fill(0);//なければ0の配列を返す
+
+        for (let i = 1; i <= totalstamps; i++) {
+            if (status[i-1] == 0) {
+                // 表示処理
+            } else {
+                // 非表示処理
+
+            }
+        }
+
+
     </script>
 </body>
 </html>
