@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block title %}ログイン{% endblock %}
+
+{% block main %}
+
+    <div class="header">
+        <h1>ログイン</h1>
+    </div>
+
+    <div class="login-form">
+        <form method="post">
+            <div class="none-data">
+                <p>{{ msg }}</p>
+            </div>
+            <input type="text" name="user-id" id="user-id">
+            <input type="password" name="password" id="password">
+            <input type="submit" value="ログイン">
+        </form>
+        <div class="to-signup">
+            <a href="/signup">サインアップへ</a>
+        </div>
+    </div>
+
+{% endblock %}
