@@ -10,12 +10,12 @@ def get_db_connection():
     return conn
 
 ### 認証部分#####
-# @app.before_request
-# def check_login():
-#     allow = ["login_page", "signup_page"]
+@app.before_request
+def check_login():
+    allow = ["login_page", "signup_page"]
 
-#     if request.endpoint not in allow and "user-id" not in session:
-#         return redirect(url_for("login_page", next=request.path))
+    if request.endpoint not in allow and "user-id" not in session:
+        return redirect(url_for("login_page", next=request.path))
 #################
 
 @app.route("/login", methods=['GET', 'POST'])
