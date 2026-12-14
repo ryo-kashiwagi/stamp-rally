@@ -3,9 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>デジタルスタンプラリー | {%  %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/layout.css') }}">
+    <title>デジタルスタンプラリー | {% block title %}{% endblock %}</title>
 </head>
 <body>
+
+    <div class="main">
+        {% block main %}{% endblock %}
+    </div>
     
 </body>
 </html>
