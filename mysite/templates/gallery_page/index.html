@@ -13,25 +13,55 @@
     </header>
     <main>
         <h2>集めたスタンプ一覧</h2>
-        <img src="{{ url_for('static', filename='testimg/stamp1.png') }}" alt="" />
+
+        <div id="stamp1">
+            <div class="stamp-image">
+                <span class="not-get">?</span>
+                <img class="get"
+                    src="{{ url_for('static', filename='testimg/stamp1.png') }}" alt="stamp1" />
+            </div>
+            <h3>長崎県</h3>
+            <p>---長崎の説明---</p>
+            <span class="not-get">未獲得</span>
+            <span class="get">獲得済み</span>
+        </div>
+
     </main>
     <script>
         //スタンプの総数(九州のみ)
         const totalstamps = 7;
-        const status = [
-            0, 1, 1, 0, 1, 1, 0
-        ]
 
         //スタンプの取得情報をlocalstorageから取得
-        let stamps = JSON.parse(
-            localStorage.getItem('stamps')
-        ) || Array(totalstamps).fill(0);//なければ0の配列を返す
+        let stamps = //JSON.parse(
+            //localStorage.getItem('stamps')
+        //) || 
+        Array(totalstamps).fill(1);//なければ0の配列を返す
 
         for (let i = 1; i <= totalstamps; i++) {
-            if (status[i-1] == 0) {
-                // 表示処理
+            //スタンプの要素を取得
+            const stampElement = document.getElementById("stamp"+i);
+
+            if (stamps[i-1] == 0) {
+                //未獲得の場合
+                //「？」と「未獲得」を表示
+                stampElement.querySelectorAll(".not-get").forEach(element => {
+                    element.style.display = "inline";
+                });
+                //スタンプ画像と「獲得済み」を非表示
+                stampElement.querySelectorAll(".get").forEach(element => {
+                    element.style.display = "none";
+                });
+
             } else {
-                // 非表示処理
+                //獲得済みの場合
+                //「？」を非表示
+                stampElement.querySelectorAll(".not-get").forEach(element => {
+                    element.style.display = "none";
+                });
+                //スタンプ画像と「獲得済み」を表示
+                stampElement.querySelectorAll(".get").forEach(element => {
+                    element.style.display = "inline";
+                });
 
             }
         }
